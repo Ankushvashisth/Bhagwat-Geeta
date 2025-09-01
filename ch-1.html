@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Bhagavad Geeta</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" />
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <title> भगवत गीता </title>
+    <body>
+        <style>.container {
+            margin-top: 50px;
+        }
+        
+        h1 {
+            font-size: 36px;
+            color: #FF6F61;
+        }
+        
+        .sanskrit {
+            font-size: 24px;
+            color: #333;
+            margin: 20px 0;
+        }
+        
+        .translation {
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .buttons {
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 100px;
+            margin-bottom: 30px;
+            
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #FF6F61;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        
+        button:hover {
+            background-color: #e55b50;
+        }
+        video-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        
+        .video-nav {
+            background-color: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #FF6F61;
+            margin: 0 20px;
+        }
+        
+        video {
+            width: 100%; /* Make the video responsive */
+            max-width: 480px; /* Set a maximum width for larger screens */
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px; /* Smaller heading on smaller screens */
+            }
+            
+            .sanskrit {
+                font-size: 20px; /* Smaller Sanskrit text on smaller screens */
+            }
+        
+            .translation {
+                font-size: 16px; /* Smaller translation text on smaller screens */
+            }
+        
+            video {
+                max-width: 100%; /* Ensure video takes full width on small screens */
+            }
+        }
+    </style>
+        
+<section id="header">
+    <a href="#"  class="geeta"  >Bhagavad Geeta</a>
+    <div>
+        <ul id="navbar">
+            
+            <li><a href="index.html">Geeta</a></li>
+           
+            <li><a  href="Quotes.html">Quotes</a></li>
+            <li><a href="GeetaAI.html">GeetaAI</a></li>
+            <li><a href="About Geeta.html"> About Geeta </a></li>
+           <li> <select name="chapters" id="chapters " >
+                <option value="" disabled selected >Chapters</option>
+                <!-- Loop for 18 chapters -->
+                <script>
+                    for (let i = 1; i <= 18; i++) {
+                        document.write('<option value="Chapter ' + i + '">Chapter ' + i + '</option>');
+                    }
+                </script>
+            </select></li>
+            <li><select name="language" id="languageSelect">
+                <option value="index.html">English</option>
+                <option value="hindi.html">हिंदी</option>
+            </select></li>
+            <li id="lg-bag"><a href=""><i class="fa-solid fa-moon"></i></a></li>
+             <a href="#" id="close"><i class="far fa-times"></i></a>
+             
+        </ul>
+    </div>
+    <div class="mobile">
+        <a href=""><i class="fa-solid fa-moon"></i></a>
+        <i id="bar" class="fas fa-outdent"></i>
+    </div>
+</section>
+<div class="container">
+    <h1 id="chapter">BG 1.1</h1>
+    <div class="verse-container">
+        <p id="verse-sanskrit" class="sanskrit">
+            धृतराष्ट्र उवाच | धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |
+            मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय || 1.1 ||
+        </p>
+        <p id="verse-translation" class="translation">
+            Dhritarashtra said, "What did my people and the sons of Pandu do when they had assembled together,
+            eager for battle, on the holy plain of Kurukshetra, O Sanjaya?"
+        </p>
+    </div>
+
+    <div class="buttons">
+        <button id="prev-btn" onclick="prevVerse()">Previous</button>
+        <button id="next-btn" onclick="nextVerse()">Next</button>
+    </div>
+    </div>
+    <div>
+    <h2 style="text-align: center;">Video Section</h2>
+        <div class="video-container">
+            <button class="video-nav" onclick="prevVideo()">&#10094;</button>
+            <video id="video-player" controls>
+                <source id="video-source" src="video1.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <button class="video-nav" onclick="nextVideo()">&#10095;</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div id="chatbot">
+    <button id="chatbot-button" class="chatbot-button">
+        <i class="fa-solid fa-comments"></i> Radhakrishan
+    </button>
+    <div id="chatbot-widget" class="chatbot-widget">
+        <div class="chatbot-header">
+            <h3>Chat with us</h3>
+            <button id="close-chatbot" class="close-chatbot">&times;</button>
+        </div>
+        <div class="chatbot-messages">
+            <!-- Chat messages will appear here -->
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input-field" placeholder="Type a message...">
+            <button id="send-chatbot-message" class="send-chatbot-message">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<footer class="section-p1">
+    <div class="col">
+        <img  class="logo" src="Anvi3.png" alt="">
+        <h4>contact</h4>
+        <p><strong>Address: </strong>131 Pandit colony, Palwal Haryana</p>
+        <p><strong>Phone: </strong> +91 9728911812 / 7419217929</p>
+       
+    <div class="follow">
+<h4> Follow us</h4>
+<div class="icon">
+    <i class="fab fa-facebook"></i>
+    <i class="fab fa-twitter"></i>
+    <i class="fab fa-instagram"></i>
+    <i class="fab fa-youtube"></i>
+</div></div></div>
+<div class="col">
+    <h4>about</h4>
+    <a href="#">About us</a>
+    <a href="#">Delivery Information</a>
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms & Conditions</a>
+    <a href="#">Contact us</a>
+</div>
+<div class="col">
+    <h4>My Account</h4>
+    <a href="#">Account</a>
+    <a href="#">Sign In</a>
+    <a href="#">View cart</a>
+    <a href="#">My Wishlist</a>
+    <a href="#">Track My Order</a>
+    <a href="#">Help</a>
+</div>
+<div class="col install">
+    <h4>Install App</h4>
+    <p>From App Store or Google Play</p>
+    <div class="row"> 
+        <img src="app.jpg" alt="">
+        <img src="play.jpg" alt="">
+    </div>
+    <p>Secured payment Gateways</p>
+    <img src="pay.png" alt="">
+</div>
+<div class="copyright">
+    <p>@ 2024, Bhagavad Geeta  - Jai Shree Radhakrishan </p>
+</div>
+</footer>
+
+       <script>
+            document.getElementById('chatbot-button').addEventListener('click', function() {
+    document.getElementById('chatbot-widget').style.display = 'block';
+});
+
+document.getElementById('close-chatbot').addEventListener('click', function() {
+    document.getElementById('chatbot-widget').style.display = 'none';
+});
+
+function getBotResponse(userMessage) {
+    const responses = {
+        "hello": "Radhe Radhe! How can I help you today?",
+        "hi": "Radhe Radhe! What can I assist you with?",
+        "help": "Sure, I'm here to help. What do you need assistance with?",
+        "Question": "You can ask me any question",
+        "Shlok": "Find any shlok ?",
+        "Translate": "Which language do you want",
+        "problem": "Tell me what is your Problem and How I can help you",
+    };
+
+    let lowerCaseMessage = userMessage.toLowerCase();
+    return responses[lowerCaseMessage] || " Radhe Radhe 🙏";
+}
+
+document.getElementById('send-chatbot-message').addEventListener('click', function() {
+    var inputField = document.getElementById('chatbot-input-field');
+    var userMessage = inputField.value.trim();
+    if (userMessage) {
+        var userMessageContainer = document.createElement('div');
+        userMessageContainer.textContent = userMessage;
+        userMessageContainer.className = 'chatbot-user-message';
+        document.querySelector('.chatbot-messages').appendChild(userMessageContainer);
+
+        var botResponse = getBotResponse(userMessage);
+        var botMessageContainer = document.createElement('div');
+        botMessageContainer.textContent = botResponse;
+        botMessageContainer.className = 'chatbot-bot-message';
+        document.querySelector('.chatbot-messages').appendChild(botMessageContainer);
+
+        inputField.value = '';
+    }
+});
+
+document.getElementById('chatbot-input-field').addEventListener('keypress', function(event) {
+    if (event.key === 'Enter') {
+        document.getElementById('send-chatbot-message').click();
+    }
+});
+document.getElementById('languageSelect').addEventListener('change', function() {
+    var selectedValue = this.value;
+    if (selectedValue) {
+        window.location.href = selectedValue;
+    }
+});
+
+    const verses = [
+    {
+        chapter: "BG 1.1",
+        sanskrit: "धृतराष्ट्र उवाच | धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः | मामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय || 1.1 ||",
+        translation: "Dhritarashtra said, 'What did my people and the sons of Pandu do when they had assembled together, eager for battle, on the holy plain of Kurukshetra, O Sanjaya?'"
+    },
+    {
+        chapter: "BG 1.2",
+        sanskrit: "सञ्जय उवाच | दृष्ट्वा तु पाण्डवानीकं व्यूढं दुर्योधनस्तदा | आचार्यमुपसंगम्य राजा वचनमब्रवीत् || 1.2 ||",
+        translation: "Sanjaya said, 'O King, after observing the Pandava army arrayed in military formation, King Duryodhana approached his teacher and spoke the following words.'"
+    },
+    {
+        chapter: "BG 1.3",
+        sanskrit: "पश्यैतां पाण्डुपुत्राणामाचार्य महतीं चमूम्। व्यूढां द्रुपदपुत्रेण तव शिष्येण धीमता।।1.3।।",
+        translation: "Behold, O Teacher! This mighty army of the sons of Pandu, arrayed by the son of Drupada, thy wise disciple.'"
+    },
+    {
+        chapter: "BG 1.4",
+        sanskrit: "अत्र शूरा महेष्वासा भीमार्जुनसमा युधि। युयुधानो विराटश्च द्रुपदश्च महारथः।।1.4।।",
+        translation: "Here are heroes, mighty archers, equal in battle to Bhima and Arjuna, Yuyudhana (Satyaki), Virata, and Drupada—all mighty warriors..'"
+    },
+    {
+        chapter: "BG 1.5",
+        sanskrit: "धृष्टकेतुश्चेकितानः काशिराजश्च वीर्यवान्। पुरुजित्कुन्तिभोजश्च शैब्यश्च नरपुङ्गवः।।1.5।।",
+        translation: "Dhrishtaketu, Chekitana, the valiant king of Kasi, Purujit, Kuntibhoja, and Saibya—the best of men.'"
+    },
+    {
+        chapter: "BG 1.6",
+        sanskrit: "युधामन्युश्च विक्रान्त उत्तमौजाश्च वीर्यवान्। सौभद्रो द्रौपदेयाश्च सर्व एव महारथाः।।1.6।।",
+        translation: "The strong Yudhamanyu and the brave Uttamaujas, the son of Subhadra (Abhimanyu, the son of Subhadra and Arjuna), and the sons of Draupadi, all of them great charioteers (great heroes)."
+    },
+    {
+        chapter: "BG 1.7",
+        sanskrit: "अस्माकं तु विशिष्टा ये तान्निबोध द्विजोत्तम। नायका मम सैन्यस्य संज्ञार्थं तान्ब्रवीमि ते।।1.7।।",
+        translation: "Know also, O best among the twice-born! the names of those who are the most distinguished amongst ourselves, the leaders of my army; these I name to you for your information.'"
+    },
+    {
+        chapter: "BG 1.8",
+        sanskrit: "भवान्भीष्मश्च कर्णश्च कृपश्च समितिञ्जयः। अश्वत्थामा विकर्णश्च सौमदत्तिस्तथैव च।।1.8।। ",
+        translation: "Thou thyself, Bhishma, Karna, Kripa, the victorious in war, Asvatthama, Vikarna, and Bhurisrava, the son of Somadatta—all these are ready for battle."
+    },
+    {
+        chapter: "BG 1.9",
+        sanskrit: "अन्ये च बहवः शूरा मदर्थे त्यक्तजीविताः। नानाशस्त्रप्रहरणाः सर्वे युद्धविशारदाः।।1.9।।",
+        translation: "And also many other heroes, ready to give up their lives for my sake, armed with various weapons and missiles, all well-skilled in battle.'"
+    },
+    {
+        chapter: "BG 1.10",
+        sanskrit: "अपर्याप्तं तदस्माकं बलं भीष्माभिरक्षितम्। पर्याप्तं त्विदमेतेषां बलं भीमाभिरक्षितम्।।1.10।।",
+        translation: "Our army, marshalled by Bhishma, is insufficient, whereas theirs, marshalled by Bhima, is sufficient.'"
+    },
+    // Add more verses here
+];
+
+
+
+const videos = [
+    "video1.mp4",
+    "video2.mp4",
+    "12.mp4",
+    // Add more video sources here
+];
+
+let currentVerse = 0;
+let currentVideo = 0;
+
+function displayVerse(index) {
+    document.getElementById("chapter").innerText = verses[index].chapter;
+    document.getElementById("verse-sanskrit").innerText = verses[index].sanskrit;
+    document.getElementById("verse-translation").innerText = verses[index].translation;
+}
+
+function prevVerse() {
+    if (currentVerse > 0) {
+        currentVerse--;
+        displayVerse(currentVerse);
+    }
+}
+
+function nextVerse() {
+    if (currentVerse < verses.length - 1) {
+        currentVerse++;
+        displayVerse(currentVerse);
+    }
+}
+
+function displayVideo(index) {
+    document.getElementById("video-source").src = videos[index];
+    document.getElementById("video-player").load(); // Load the new video
+}
+
+function prevVideo() {
+    if (currentVideo > 0) {
+        currentVideo--;
+        displayVideo(currentVideo);
+    }
+}
+
+function nextVideo() {
+    if (currentVideo < videos.length - 1) {
+        currentVideo++;
+        displayVideo(currentVideo);
+    }
+}
+
+window.onload = function () {
+    displayVerse(currentVerse);
+    displayVideo(currentVideo);
+};
+        </script>
+        <script src="script.js"></script>
+    </body>
+
+</html>
